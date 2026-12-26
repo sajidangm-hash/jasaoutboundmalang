@@ -248,7 +248,16 @@
         <!-- KONTEN UTAMA -->
         <div class="col-lg-8">
           <article class="article-box p-4 p-md-5">
-            <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                        <!-- BREADCRUMB -->
+            <nav aria-label="breadcrumb" class="article-breadcrumb mb-3">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html"><i class="bi bi-house-door-fill me-1"></i>Beranda</a></li>
+                <li class="breadcrumb-item"><a href="blog.html">Blog</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Outbound Indoor Malang: Permainan Seru Saat Hujan dan Renc...</li>
+              </ol>
+            </nav>
+
+<div class="d-flex flex-wrap align-items-center gap-2 mb-3">
               <span class="badge rounded-pill px-3 py-1 fw-bold" style="background-color: rgba(0, 0, 128, 0.08); color: var(--primary-color);">Panduan Outbound</span>
               <span class="text-muted small"><i class="bi bi-calendar3 me-1"></i> 15 Oktober 2026 (08.00 WIB)</span>
             </div>
@@ -482,6 +491,30 @@
             </div>
 
             <!-- ARTIKEL TERKAIT DI BAWAH -->
+            
+              <!-- AUTHOR / PENULIS -->
+              <div class="author-box p-4 bg-light rounded-4 border my-4 d-flex align-items-center gap-3">
+                <div class="text-white rounded-circle d-flex align-items-center justify-content-center fw-bold fs-4" style="width: 60px; height: 60px; min-width: 60px; background-color: var(--primary-color);">TM</div>
+                <div>
+                  <span class="small text-muted d-block">Ditulis oleh</span>
+                  <h5 class="fw-bold mb-1" style="color: var(--primary-color);">Tim Jasa Outbound Malang</h5>
+                  <p class="text-muted small m-0">Tim penyusun panduan dan fasilitator kegiatan outdoor Jasa Outbound Malang yang berfokus pada keselamatan, kenyamanan, dan efektivitas acara tim.</p>
+                </div>
+              </div>
+
+            
+              <!-- SHARE ARTIKEL -->
+              <div class="share-box p-4 rounded-4 border bg-white shadow-sm my-4">
+                <h6 class="fw-bold mb-3 text-dark"><i class="bi bi-share-fill me-2" style="color: var(--primary-color);"></i> Bagikan Artikel Ini:</h6>
+                <div class="d-flex flex-wrap gap-2">
+                  <a href="https://api.whatsapp.com/send?text=Outbound%20Indoor%20Malang%3A%20Permainan%20Seru%20Saat%20Hujan%20dan%20Rencana%20Cadangan%20-%20https%3A%2F%2Fjasaoutboundmalang.web.id%2Foutbound-indoor-malang-permainan-saat-hujan-dan-rencana-cadangan" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-sm px-3 rounded-pill fw-semibold"><i class="bi bi-whatsapp me-1"></i> WhatsApp</a>
+                  <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fjasaoutboundmalang.web.id%2Foutbound-indoor-malang-permainan-saat-hujan-dan-rencana-cadangan" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm px-3 rounded-pill fw-semibold"><i class="bi bi-facebook me-1"></i> Facebook</a>
+                  <a href="https://twitter.com/intent/tweet?text=Outbound%20Indoor%20Malang%3A%20Permainan%20Seru%20Saat%20Hujan%20dan%20Rencana%20Cadangan&amp;url=https%3A%2F%2Fjasaoutboundmalang.web.id%2Foutbound-indoor-malang-permainan-saat-hujan-dan-rencana-cadangan" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm px-3 rounded-pill fw-semibold"><i class="bi bi-twitter-x me-1"></i> X / Twitter</a>
+                  <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fjasaoutboundmalang.web.id%2Foutbound-indoor-malang-permainan-saat-hujan-dan-rencana-cadangan" target="_blank" rel="noopener noreferrer" class="btn btn-info text-white btn-sm px-3 rounded-pill fw-semibold"><i class="bi bi-linkedin me-1"></i> LinkedIn</a>
+                  <button type="button" class="btn btn-outline-secondary btn-sm px-3 rounded-pill fw-semibold copy-article-url-btn" data-url="https://jasaoutboundmalang.web.id/outbound-indoor-malang-permainan-saat-hujan-dan-rencana-cadangan"><i class="bi bi-link-45deg me-1"></i> Salin Link</button>
+                </div>
+              </div>
+
             <hr class="my-5">
             <div class="recommended-packages">
               <div class="d-flex justify-content-between align-items-center mb-4">
@@ -727,6 +760,55 @@
           tocContent.appendChild(tocList);
         }
       }
+    });
+  </script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var mobileBtn = document.getElementById('mobile-menu-btn');
+      var navList = document.getElementById('navmenu-list');
+      if (mobileBtn && navList && !mobileBtn.dataset.mobileReady) {
+        mobileBtn.dataset.mobileReady = '1';
+        mobileBtn.setAttribute('aria-label', 'Buka menu navigasi');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+        document.addEventListener('click', function(e) {
+          if (navList.classList.contains('show-mobile-menu') && !navList.contains(e.target) && !mobileBtn.contains(e.target)) {
+            navList.classList.remove('show-mobile-menu');
+            mobileBtn.classList.add('bi-list');
+            mobileBtn.classList.remove('bi-x');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && navList.classList.contains('show-mobile-menu')) {
+            navList.classList.remove('show-mobile-menu');
+            mobileBtn.classList.add('bi-list');
+            mobileBtn.classList.remove('bi-x');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+      document.querySelectorAll('.copy-article-url-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var url = btn.getAttribute('data-url') || window.location.href;
+          var done = function() {
+            var old = btn.innerHTML;
+            btn.innerHTML = '<i class="bi bi-check2 me-1"></i> Tersalin!';
+            setTimeout(function() { btn.innerHTML = old; }, 2000);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else {
+            var inp = document.createElement('input');
+            inp.value = url;
+            document.body.appendChild(inp);
+            inp.select();
+            try { document.execCommand('copy'); } catch (err) {}
+            document.body.removeChild(inp);
+            done();
+          }
+        });
+      });
     });
   </script>
 </body>

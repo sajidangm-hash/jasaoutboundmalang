@@ -153,7 +153,16 @@
       <div class="row gy-4">
         <div class="col-lg-8">
           <article class="article-box p-4 p-md-5">
-            <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                        <!-- BREADCRUMB -->
+            <nav aria-label="breadcrumb" class="article-breadcrumb mb-3">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html"><i class="bi bi-house-door-fill me-1"></i>Beranda</a></li>
+                <li class="breadcrumb-item"><a href="blog.html">Blog</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Perlengkapan Wajib Dibawa Kalau Rapat Strategi Pindah ke P...</li>
+              </ol>
+            </nav>
+
+<div class="d-flex flex-wrap align-items-center gap-2 mb-3">
               <span class="badge rounded-pill px-3 py-1 fw-bold" style="background-color: rgba(0, 0, 128, 0.08); color: var(--primary-color);">Cluster Artikel</span>
               <span class="text-muted small"><i class="bi bi-person me-1"></i> Penulis: Meilita Mujayanti (mel)</span>
             </div>
@@ -440,6 +449,55 @@
           tocContent.innerHTML = '<p class="text-muted small m-0">Tidak ada sub-heading.</p>';
         }
       }
+    });
+  </script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var mobileBtn = document.getElementById('mobile-menu-btn');
+      var navList = document.getElementById('navmenu-list');
+      if (mobileBtn && navList && !mobileBtn.dataset.mobileReady) {
+        mobileBtn.dataset.mobileReady = '1';
+        mobileBtn.setAttribute('aria-label', 'Buka menu navigasi');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+        document.addEventListener('click', function(e) {
+          if (navList.classList.contains('show-mobile-menu') && !navList.contains(e.target) && !mobileBtn.contains(e.target)) {
+            navList.classList.remove('show-mobile-menu');
+            mobileBtn.classList.add('bi-list');
+            mobileBtn.classList.remove('bi-x');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && navList.classList.contains('show-mobile-menu')) {
+            navList.classList.remove('show-mobile-menu');
+            mobileBtn.classList.add('bi-list');
+            mobileBtn.classList.remove('bi-x');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+      document.querySelectorAll('.copy-article-url-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var url = btn.getAttribute('data-url') || window.location.href;
+          var done = function() {
+            var old = btn.innerHTML;
+            btn.innerHTML = '<i class="bi bi-check2 me-1"></i> Tersalin!';
+            setTimeout(function() { btn.innerHTML = old; }, 2000);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else {
+            var inp = document.createElement('input');
+            inp.value = url;
+            document.body.appendChild(inp);
+            inp.select();
+            try { document.execCommand('copy'); } catch (err) {}
+            document.body.removeChild(inp);
+            done();
+          }
+        });
+      });
     });
   </script>
 </body>

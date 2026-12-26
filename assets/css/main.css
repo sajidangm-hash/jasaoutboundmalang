@@ -512,3 +512,160 @@ h1, h2, h3, h4, h5, h6 {
         display: none; /* Sembunyikan tooltip di HP */
       }
     }
+
+/* =========================================================
+   MOBILE HAMBURGER NAVIGATION FIX (< 1200px ONLY)
+   Desktop (>= 1200px) tidak diubah sama sekali.
+   ========================================================= */
+@media (max-width: 1199px) {
+  .header {
+    position: sticky !important;
+    top: 0;
+    z-index: 1030;
+    overflow: visible !important;
+  }
+
+  .header .container-fluid,
+  .header .container-xl {
+    position: relative;
+    flex-wrap: nowrap !important;
+    gap: 8px;
+    overflow: visible !important;
+  }
+
+  .header .logo {
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+
+  .header .logo img {
+    flex-shrink: 0;
+  }
+
+  .brand-logo-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: clamp(1rem, 4.2vw, 1.45rem) !important;
+  }
+
+  .header .navmenu {
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    flex: 0 0 auto;
+    position: static !important;
+    display: flex;
+    align-items: center;
+  }
+
+  .header .navmenu ul {
+    display: none;
+    position: absolute !important;
+    top: calc(100% + 8px) !important;
+    right: 12px !important;
+    left: 12px !important;
+    background-color: #ffffff !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 128, 0.22) !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 16px !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    padding: 8px 0 !important;
+    margin: 0 !important;
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+    z-index: 10000 !important;
+  }
+
+  .header .navmenu ul.show-mobile-menu {
+    display: flex !important;
+  }
+
+  .header .navmenu ul li {
+    width: 100%;
+    border-bottom: 1px solid #F1F5F9;
+  }
+
+  .header .navmenu ul li:last-child {
+    border-bottom: none;
+  }
+
+  .header .navmenu ul li a {
+    display: block !important;
+    padding: 13px 20px !important;
+    color: var(--text-dark) !important;
+    font-weight: 600 !important;
+    font-size: 0.98rem !important;
+  }
+
+  .header .navmenu ul li a.active::after {
+    display: none !important;
+  }
+
+  .header .mobile-nav-toggle {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    font-size: 1.65rem !important;
+    line-height: 1 !important;
+    background-color: var(--accent-color) !important;
+    color: #ffffff !important;
+    border: none;
+    border-radius: 10px !important;
+    padding: 0 !important;
+    cursor: pointer;
+    flex-shrink: 0;
+    z-index: 10001;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .header .mobile-nav-toggle:hover,
+  .header .mobile-nav-toggle:focus {
+    background-color: var(--accent-hover) !important;
+    outline: none;
+  }
+
+  .header .header-action-btns {
+    flex: 0 0 auto;
+  }
+}
+
+/* =========================================================
+   ARTICLE COMPONENTS: BREADCRUMB, AUTHOR, SHARE
+   ========================================================= */
+.article-breadcrumb .breadcrumb {
+  background: transparent;
+  padding: 0;
+  margin-bottom: 0;
+  font-size: 0.85rem;
+}
+
+.article-breadcrumb .breadcrumb-item a {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.article-breadcrumb .breadcrumb-item a:hover {
+  text-decoration: underline;
+}
+
+.article-breadcrumb .breadcrumb-item.active {
+  color: #64748B;
+}
+
+.article-breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+  color: #94A3B8;
+}
+
+.share-box .btn {
+  transition: transform 0.15s ease;
+}
+
+.share-box .btn:hover {
+  transform: translateY(-2px);
+}
