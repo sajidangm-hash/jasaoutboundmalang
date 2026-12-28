@@ -5,14 +5,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   
-  <!-- Google Tag Manager (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-S7CPLLCQVQ"></script>
+  <!-- Google Tag Manager (gtag.js) - deferred for optimal mobile TBT -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-S7CPLLCQVQ');
+    window.addEventListener('load', function() {
+      setTimeout(function() {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-S7CPLLCQVQ';
+        document.head.appendChild(s);
+      }, 1500);
+    });
   </script>
 
   <!-- Primary SEO Meta Tags -->
@@ -223,19 +229,28 @@
   }
   </script>
 
-  <!-- Google Fonts -->
+  <!-- Preload Hero LCP Image -->
+  <link rel="preload" as="image" href="assets/img/jasaoutboundmalang-hero.webp" fetchpriority="high">
+
+  <!-- Google Fonts (non-blocking) -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
 
   <!-- Core Bootstrap CSS -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
 
-  <!-- CSS Vendor -->
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <!-- CSS Vendor (icons critical; animations/lightbox/swiper non-blocking) -->
+  <link rel="preload" as="font" type="font/woff2" href="assets/vendor/bootstrap-icons/fonts/bootstrap-icons.woff2" crossorigin>
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+    <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+    <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  </noscript>
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
@@ -256,7 +271,7 @@
 
     html, body {
       width: 100%;
-      overflow-x: hidden;
+      overflow-x: clip;
       scroll-behavior: smooth;
     }
 
@@ -526,7 +541,7 @@
     .hero-section {
       position: relative;
       background: linear-gradient(135deg, rgba(0, 0, 128, 0.92), rgba(128, 0, 0, 0.85)), 
-                  url('assets/img/jasaoutboundmalang.webp') center/cover no-repeat;
+                  url('assets/img/jasaoutboundmalang-hero.webp') center/cover no-repeat;
       padding: clamp(80px, 12vh, 120px) 0 clamp(60px, 10vh, 100px) 0;
       color: #ffffff;
     }
@@ -937,7 +952,7 @@
         <span><i class="bi bi-clock-fill me-1" style="color: #FF8080;"></i> Layanan 24/7 Fast Response</span>
       </div>
       <div>
-        <a href="https://wa.me/6282211221909" target="_blank" class="fw-bold"><i class="bi bi-whatsapp me-1"></i> Konsultasi Gratis via WA: +62 822-1122-1909</a>
+        <a href="https://wa.me/6282211221909" target="_blank" class="fw-bold" rel="noopener noreferrer"><i class="bi bi-whatsapp me-1"></i> Konsultasi Gratis via WA: +62 822-1122-1909</a>
       </div>
     </div>
   </div>
@@ -948,7 +963,7 @@
 
       <!-- Brand Logo -->
       <a href="index.html" class="logo d-flex align-items-center text-decoration-none me-lg-4">
-        <img src="assets/img/jasaoutboundmalang.webp" alt="Logo Jasa Outbound Malang" class="me-2" style="height: 40px; width: auto;" onerror="this.style.display='none'">
+        <img src="assets/img/jasaoutboundmalang-logo.webp" alt="Logo Jasa Outbound Malang" width="40" height="40" class="me-2" style="height: 40px; width: 40px; object-fit: contain;" onerror="this.style.display='none'">
         <span class="brand-logo-text">Jasa<span>Outbound<span>Malang</span></span></span>
       </a>
 
@@ -967,7 +982,7 @@
 
       <!-- Action Button -->
       <div class="header-action-btns d-flex align-items-center gap-2">
-        <a class="btn-custom-primary text-decoration-none d-none d-sm-inline-flex" href="https://wa.me/6282211221909?text=Halo%20Admin%20Jasa%20Outbound%20Malang,%20saya%20ingin%20tanya%20paket%20outbound" target="_blank">
+        <a class="btn-custom-primary text-decoration-none d-none d-sm-inline-flex" href="https://wa.me/6282211221909?text=Halo%20Admin%20Jasa%20Outbound%20Malang,%20saya%20ingin%20tanya%20paket%20outbound" target="_blank" rel="noopener noreferrer">
           <i class="bi bi-whatsapp me-1"></i> Hubungi Kami
         </a>
       </div>
@@ -979,7 +994,7 @@
 
     <!-- Hero Section -->
     <section id="hero" class="hero-section">
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
+      <div class="container">
         <div class="row align-items-center">
           <div class="col-lg-8">
             <span class="hero-badge mb-3"><i class="bi bi-tree-fill me-1"></i> Jasa Outbound Malang & Batu Terpercaya</span>
@@ -987,7 +1002,7 @@
             <p class="hero-subtitle mb-4">Solusi profesional untuk kegiatan Team Building Perusahaan, Capacity Building, LDKS Sekolah, Makrab Mahasiswa, hingga Rafting & Jeep Tour di Malang & Kota Batu. Program dirancang penuh sinergi, mempererat kebersamaan, dan fleksibel sesuai budget Anda.</p>
             <div class="hero-cta-group">
               <a href="paket.html" class="hero-cta-btn hero-cta-primary text-decoration-none">Paket Populer <i class="bi bi-arrow-right"></i></a>
-              <a href="https://wa.me/6282211221909?text=Halo%20Admin,%20saya%20mau%20konsultasi%20kegiatan%20outbound" target="_blank" class="hero-cta-btn hero-cta-outline text-decoration-none">
+              <a href="https://wa.me/6282211221909?text=Halo%20Admin,%20saya%20mau%20konsultasi%20kegiatan%20outbound" target="_blank" class="hero-cta-btn hero-cta-outline text-decoration-none" rel="noopener noreferrer">
                 <i class="bi bi-chat-dots-fill" style="color: #FF8080;"></i> Konsultasi Gratis
               </a>
             </div>
@@ -1002,7 +1017,7 @@
         <div class="row gy-4 align-items-center">
           <div class="col-lg-6 order-1 order-lg-2" data-aos="fade-up" data-aos-delay="100">
             <div class="position-relative">
-              <img src="assets/img/Tim-kantor-mengikuti-outbound-sunrise-di-tepi-pantai.webp" class="img-fluid rounded-4 shadow-lg w-100" alt="Tim kantor mengikuti outbound sunrise di tepi pantai Malang" loading="lazy" style="object-fit: cover; min-height: 260px; max-height: 420px; background-color: #e2e8f0;">
+              <img src="assets/img/thumbs/tim-kantor-mengikuti-outbound-sunrise-di-tepi-pantai.webp" width="640" height="360" class="img-fluid rounded-4 shadow-lg w-100" alt="Tim kantor mengikuti outbound sunrise di tepi pantai Malang" loading="lazy" decoding="async" style="object-fit: cover; min-height: 260px; max-height: 420px; background-color: #e2e8f0;">
               <div class="position-absolute bottom-0 end-0 bg-white p-3 rounded-4 shadow-sm m-3 d-none d-sm-block border-start border-4" style="border-color: var(--primary-color) !important;">
                 <p class="m-0 fw-bold text-dark" style="font-size: 0.85rem;">🌲 Basecamp Utama Malang - Batu</p>
                 <p class="m-0 text-muted small">Udara sejuk & spot outbound terbaik</p>
@@ -1091,10 +1106,10 @@
               <div class="col-md-4">
                 <div class="icon-box-item shadow-sm">
                   <div class="icon-box-img-wrapper">
-                    <img src="assets/img/Tim-kantor-mengikuti-outbound-sunrise-di-tepi-pantai.webp" alt="Konsep Interaktif Outbound Sunrise Pantai Malang" loading="lazy">
+                    <img src="assets/img/thumbs/tim-kantor-mengikuti-outbound-sunrise-di-tepi-pantai.webp" width="640" height="360" alt="Konsep Interaktif Outbound Sunrise Pantai Malang" loading="lazy" decoding="async">
                   </div>
                   <div class="icon-box-content">
-                    <h5 class="fw-bold mb-2" style="color: var(--primary-color); font-size: 1.05rem;">Konsep Interaktif</h5>
+                    <h4 class="fw-bold mb-2" style="color: var(--primary-color); font-size: 1.05rem;" style="font-size: 1.05rem;">Konsep Interaktif</h4>
                     <p class="small text-muted mb-0" style="line-height: 1.5;">Metode <i>experiential learning</i> terstruktur untuk membangun <i>problem solving</i>, komunikasi, dan kepemimpinan.</p>
                   </div>
                 </div>
@@ -1103,10 +1118,10 @@
               <div class="col-md-4">
                 <div class="icon-box-item shadow-sm">
                   <div class="icon-box-img-wrapper">
-                    <img src="assets/img/foto-bersama-gathering-pantai-pagi-tim.webp" alt="Safety Area Foto Bersama Gathering Pantai Pagi Tim Malang" loading="lazy">
+                    <img src="assets/img/thumbs/foto-bersama-gathering-pantai-pagi-tim.webp" width="640" height="360" alt="Safety Area Foto Bersama Gathering Pantai Pagi Tim Malang" loading="lazy" decoding="async">
                   </div>
                   <div class="icon-box-content">
-                    <h5 class="fw-bold mb-2" style="color: var(--primary-color); font-size: 1.05rem;">Safety & Safe Area</h5>
+                    <h4 class="fw-bold mb-2" style="color: var(--primary-color); font-size: 1.05rem;" style="font-size: 1.05rem;">Safety & Safe Area</h4>
                     <p class="small text-muted mb-0" style="line-height: 1.5;">Mengutamakan standar <i>zero accident</i> dengan peralatan keselamatan resmi serta analisis risiko area yang ketat.</p>
                   </div>
                 </div>
@@ -1115,10 +1130,10 @@
               <div class="col-md-4">
                 <div class="icon-box-item shadow-sm">
                   <div class="icon-box-img-wrapper">
-                    <img src="assets/img/Ekspresi-tim-kantor-saat-pertama-kali-mengikuti-outbound-sunrise-di-pantai (1).webp" alt="Ekspresi Tim Kantor Saat Mengikuti Outbound Sunrise di Pantai" loading="lazy">
+                    <img src="assets/img/thumbs/ekspresi-tim-kantor-saat-pertama-kali-mengikuti-outbound-sunrise-di-pantai-1.webp" width="640" height="360" alt="Ekspresi Tim Kantor Saat Mengikuti Outbound Sunrise di Pantai" loading="lazy" decoding="async">
                   </div>
                   <div class="icon-box-content">
-                    <h5 class="fw-bold mb-2" style="color: var(--primary-color); font-size: 1.05rem;">Ramah Kantong</h5>
+                    <h4 class="fw-bold mb-2" style="color: var(--primary-color); font-size: 1.05rem;" style="font-size: 1.05rem;">Ramah Kantong</h4>
                     <p class="small text-muted mb-0" style="line-height: 1.5;">Penawaran fleksibel menyesuaikan kapasitas kas instansi, sekolah, & mahasiswa tanpa kompromi pada kualitas.</p>
                   </div>
                 </div>
@@ -1229,15 +1244,15 @@
             <div class="package-card h-100 d-flex flex-column w-100 position-relative">
               <span class="badge badge-populer rounded-pill px-3 py-2 fw-semibold">Paling Populer OSIS</span>
               <div class="position-relative overflow-hidden">
-                <a href="detail-paket.html?type=ldks">
-                  <img src="assets/img/paket-outbound-edukasi-ldks-sekolah-malang-batu.webp" class="img-fluid w-100" alt="Paket LDKS / LDKM Pelajar Malang Batu" style="height: 190px; object-fit: cover;" loading="lazy">
+                <a href="detail-paket.html?type=ldks" aria-label="Lihat detail paket LDKS / LDKM Pelajar">
+                  <img src="assets/img/thumbs/paket-outbound-edukasi-ldks-sekolah-malang-batu.webp" width="640" height="357" class="img-fluid w-100" alt="Paket LDKS / LDKM Pelajar Malang Batu" style="height: 190px; object-fit: cover;" loading="lazy" decoding="async">
                 </a>
               </div>
               <div class="p-3 p-sm-4 d-flex flex-column flex-grow-1">
                 <span class="badge mb-2 px-3 py-1 rounded-pill small fw-semibold align-self-start" style="background-color: rgba(0, 0, 128, 0.08); color: var(--primary-color);">Edukasi & Kepemimpinan</span>
                 
                 <h4 class="fw-bold fs-5 mb-2">
-                  <a href="detail-paket.html?type=ldks" class="text-dark text-decoration-none">Paket LDKS / LDKM Pelajar (1 Hari)</a>
+                  <a href="detail-paket.html?type=ldks" class="text-dark text-decoration-none" aria-label="Lihat detail paket LDKS / LDKM Pelajar">Paket LDKS / LDKM Pelajar (1 Hari)</a>
                 </h4>
                 
                 <p class="small text-muted mb-3 flex-grow-1">Dirancang khusus untuk melatih karakter, kedisiplinan, dan jiwa kepemimpinan pengurus OSIS & pramuka.</p>
@@ -1254,7 +1269,7 @@
                   <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary-color);"></i> Sound System & Banner Spanduk</li>
                 </ul>
 
-                <a href="detail-paket.html?type=ldks" class="btn btn-outline-navy w-100 rounded-pill fw-bold mt-auto" style="font-size: 0.88rem;">
+                <a href="detail-paket.html?type=ldks" class="btn btn-outline-navy w-100 rounded-pill fw-bold mt-auto" style="font-size: 0.88rem;" aria-label="Lihat detail paket LDKS / LDKM Pelajar">
                   <i class="bi bi-eye me-1"></i> Detail Paket & Rundown
                 </a>
               </div>
@@ -1266,15 +1281,15 @@
             <div class="package-card h-100 d-flex flex-column w-100 position-relative">
               <span class="badge badge-populer rounded-pill px-3 py-2 fw-semibold" style="background-color: var(--primary-color);">Favorit HIMA/BEM</span>
               <div class="position-relative overflow-hidden">
-                <a href="detail-paket.html?type=makrab">
-                  <img src="assets/img/paket-outbound-coban-rondo-batu-malang.webp" class="img-fluid w-100" alt="Paket Camp & Makrab Kampus Batu Malang" style="height: 190px; object-fit: cover;" loading="lazy">
+                <a href="detail-paket.html?type=makrab" aria-label="Lihat detail paket Camp & Makrab Kampus">
+                  <img src="assets/img/thumbs/paket-outbound-coban-rondo-batu-malang.webp" width="640" height="358" class="img-fluid w-100" alt="Paket Camp & Makrab Kampus Batu Malang" style="height: 190px; object-fit: cover;" loading="lazy" decoding="async">
                 </a>
               </div>
               <div class="p-3 p-sm-4 d-flex flex-column flex-grow-1">
                 <span class="badge mb-2 px-3 py-1 rounded-pill small fw-semibold align-self-start" style="background-color: rgba(128, 0, 0, 0.08); color: var(--accent-color);">Keakraban & Fun</span>
                 
                 <h4 class="fw-bold fs-5 mb-2">
-                  <a href="detail-paket.html?type=makrab" class="text-dark text-decoration-none">Paket Camp & Makrab Kampus (2D1N)</a>
+                  <a href="detail-paket.html?type=makrab" class="text-dark text-decoration-none" aria-label="Lihat detail paket Camp & Makrab Kampus">Paket Camp & Makrab Kampus (2D1N)</a>
                 </h4>
                 
                 <p class="small text-muted mb-3 flex-grow-1">Malam keakraban hangat dan seru untuk HIMA/BEM di Batu. Lengkap dengan area camping, tenda, & api unggun.</p>
@@ -1291,7 +1306,7 @@
                   <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary-color);"></i> Sesi Api Unggun & BBQ Malam</li>
                 </ul>
 
-                <a href="detail-paket.html?type=makrab" class="btn btn-outline-navy w-100 rounded-pill fw-bold mt-auto" style="font-size: 0.88rem;">
+                <a href="detail-paket.html?type=makrab" class="btn btn-outline-navy w-100 rounded-pill fw-bold mt-auto" style="font-size: 0.88rem;" aria-label="Lihat detail paket Camp & Makrab Kampus">
                   <i class="bi bi-eye me-1"></i> Detail Paket & Rundown
                 </a>
               </div>
@@ -1303,15 +1318,15 @@
             <div class="package-card h-100 d-flex flex-column w-100 position-relative">
               <span class="badge badge-populer rounded-pill px-3 py-2 fw-semibold">Pilihan Pantai</span>
               <div class="position-relative overflow-hidden">
-                <a href="detail-paket.html?type=pantai">
-                  <img src="assets/img/outbound-pantai-nginap-bonfire.webp" class="img-fluid w-100" alt="Paket Outbound Pantai Malang Selatan" style="height: 190px; object-fit: cover;" loading="lazy">
+                <a href="detail-paket.html?type=pantai" aria-label="Lihat detail paket Outbound Pantai Malang">
+                  <img src="assets/img/thumbs/outbound-pantai-nginap-bonfire.webp" width="640" height="357" class="img-fluid w-100" alt="Paket Outbound Pantai Malang Selatan" style="height: 190px; object-fit: cover;" loading="lazy" decoding="async">
                 </a>
               </div>
               <div class="p-3 p-sm-4 d-flex flex-column flex-grow-1">
                 <span class="badge mb-2 px-3 py-1 rounded-pill small fw-semibold align-self-start" style="background-color: rgba(0, 0, 128, 0.08); color: var(--primary-color);">Wisata & Team Building</span>
                 
                 <h4 class="fw-bold fs-5 mb-2">
-                  <a href="detail-paket.html?type=pantai" class="text-dark text-decoration-none">Paket Outbound Pantai Malang</a>
+                  <a href="detail-paket.html?type=pantai" class="text-dark text-decoration-none" aria-label="Lihat detail paket Outbound Pantai Malang">Paket Outbound Pantai Malang</a>
                 </h4>
                 
                 <p class="small text-muted mb-3 flex-grow-1">Sinergi tim yang seru di tepi pantai pesisir Malang Selatan. Udara segar, tempat estetik, & fun games pasir.</p>
@@ -1328,7 +1343,7 @@
                   <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary-color);"></i> Tiket Masuk Pantai & Izin Kegiatan</li>
                 </ul>
 
-                <a href="detail-paket.html?type=pantai" class="btn btn-outline-navy w-100 rounded-pill fw-bold mt-auto" style="font-size: 0.88rem;">
+                <a href="detail-paket.html?type=pantai" class="btn btn-outline-navy w-100 rounded-pill fw-bold mt-auto" style="font-size: 0.88rem;" aria-label="Lihat detail paket Outbound Pantai Malang">
                   <i class="bi bi-eye me-1"></i> Detail Paket & Rundown
                 </a>
               </div>
@@ -1339,8 +1354,8 @@
           <div class="col-lg-4 col-md-6 d-flex align-items-stretch" data-aos="zoom-in" data-aos-delay="200">
             <div class="package-card h-100 d-flex flex-column w-100 border-primary shadow-sm">
               <div class="position-relative">
-                <a href="detail-paket.html?type=corporate-capacity">
-                  <img src="assets/img/paketcorporate.webp" class="img-fluid w-100" alt="Paket Corporate Capacity Building Batu Malang" style="height: 190px; object-fit: cover;" loading="lazy">
+                <a href="detail-paket.html?type=corporate-capacity" aria-label="Lihat detail paket Corporate Capacity Building">
+                  <img src="assets/img/paketcorporate.webp" width="600" height="400" class="img-fluid w-100" alt="Paket Corporate Capacity Building Batu Malang" style="height: 190px; object-fit: cover;" loading="lazy" decoding="async">
                 </a>
                 <span class="position-absolute top-0 start-0 m-3 package-tag" style="background-color: var(--accent-color); color: #ffffff;">Corporate Choice 🔥</span>
               </div>
@@ -1349,9 +1364,9 @@
                   <span class="package-price">Rp 385.000 <small class="text-muted fs-6">/pax</small></span>
                   <span class="badge bg-light text-dark border">2 Day 1 Night</span>
                 </div>
-                <h4 class="fw-bold fs-5 mb-2"><a href="detail-paket.html?type=corporate-capacity" class="text-dark text-decoration-none">Corporate Capacity Building (2D1N)</a></h4>
+                <h4 class="fw-bold fs-5 mb-2"><a href="detail-paket.html?type=corporate-capacity" class="text-dark text-decoration-none" aria-label="Lihat detail paket Corporate Capacity Building">Corporate Capacity Building (2D1N)</a></h4>
                 <p class="small text-muted mb-3 flex-grow-1">Program penguatan SDM instansi/BUMN menginap di resort Batu. High Impact Teamwork, Trainer BNSP, & Makan 3x.</p>
-                <a href="detail-paket.html?type=corporate-capacity" class="btn btn-custom-accent w-100 rounded-pill fw-bold" style="font-size: 0.88rem;">Detail Paket <i class="bi bi-arrow-right ms-1"></i></a>
+                <a href="detail-paket.html?type=corporate-capacity" class="btn btn-custom-accent w-100 rounded-pill fw-bold" style="font-size: 0.88rem;" aria-label="Lihat detail paket Corporate Capacity Building">Detail Paket <i class="bi bi-arrow-right ms-1"></i></a>
               </div>
             </div>
           </div>
@@ -1360,8 +1375,8 @@
           <div class="col-lg-4 col-md-6 d-flex align-items-stretch" data-aos="zoom-in" data-aos-delay="250">
             <div class="package-card h-100 d-flex flex-column w-100">
               <div class="position-relative">
-                <a href="detail-paket.html?type=corporate-gathering">
-                  <img src="assets/img/Karyawan-berkumpul-untuk-gathering.webp" class="img-fluid w-100" alt="Executive Gathering Gala Dinner Batu Malang" style="height: 190px; object-fit: cover;" loading="lazy">
+                <a href="detail-paket.html?type=corporate-gathering" aria-label="Lihat detail paket Executive Gathering & Gala Dinner">
+                  <img src="assets/img/thumbs/karyawan-berkumpul-untuk-gathering.webp" width="640" height="360" class="img-fluid w-100" alt="Executive Gathering Gala Dinner Batu Malang" style="height: 190px; object-fit: cover;" loading="lazy" decoding="async">
                 </a>
                 <span class="position-absolute top-0 start-0 m-3 package-tag" style="background-color: var(--primary-color);">Executive 3D2N</span>
               </div>
@@ -1370,9 +1385,9 @@
                   <span class="package-price">Rp 750.000 <small class="text-muted fs-6">/pax</small></span>
                   <span class="badge bg-light text-dark border">3 Day 2 Night</span>
                 </div>
-                <h4 class="fw-bold fs-5 mb-2"><a href="detail-paket.html?type=corporate-gathering" class="text-dark text-decoration-none">Executive Gathering & Gala Dinner</a></h4>
+                <h4 class="fw-bold fs-5 mb-2"><a href="detail-paket.html?type=corporate-gathering" class="text-dark text-decoration-none" aria-label="Lihat detail paket Executive Gathering & Gala Dinner">Executive Gathering & Gala Dinner</a></h4>
                 <p class="small text-muted mb-3 flex-grow-1">Apresiasi tahunan karyawan di Hotel Bintang Batu. Termasuk Gala Dinner, Live Music, Team Building, & City Tour.</p>
-                <a href="detail-paket.html?type=corporate-gathering" class="btn btn-outline-navy w-100 rounded-pill fw-bold" style="font-size: 0.88rem;">Detail Paket <i class="bi bi-arrow-right ms-1"></i></a>
+                <a href="detail-paket.html?type=corporate-gathering" class="btn btn-outline-navy w-100 rounded-pill fw-bold" style="font-size: 0.88rem;" aria-label="Lihat detail paket Executive Gathering & Gala Dinner">Detail Paket <i class="bi bi-arrow-right ms-1"></i></a>
               </div>
             </div>
           </div>
@@ -1381,8 +1396,8 @@
           <div class="col-lg-4 col-md-6 d-flex align-items-stretch" data-aos="zoom-in" data-aos-delay="300">
             <div class="package-card h-100 d-flex flex-column w-100">
               <div class="position-relative">
-                <a href="detail-paket.html?type=corporate-jeep">
-                  <img src="assets/img/paket-outbound-adventure-jeep-offroad-poncokusumo-malang.webp" class="img-fluid w-100" alt="Fun Outbound Jeep Offroad Tour Batu" style="height: 190px; object-fit: cover;" loading="lazy">
+                <a href="detail-paket.html?type=corporate-jeep" aria-label="Lihat detail paket Corporate Fun + Jeep Offroad Tour">
+                  <img src="assets/img/thumbs/paket-outbound-adventure-jeep-offroad-poncokusumo-malang.webp" width="640" height="349" class="img-fluid w-100" alt="Fun Outbound Jeep Offroad Tour Batu" style="height: 190px; object-fit: cover;" loading="lazy" decoding="async">
                 </a>
                 <span class="position-absolute top-0 start-0 m-3 package-tag" style="background-color: #15803D;">Fun & Jeep</span>
               </div>
@@ -1391,9 +1406,9 @@
                   <span class="package-price">Rp 325.000 <small class="text-muted fs-6">/pax</small></span>
                   <span class="badge bg-light text-dark border">1 Day Trip</span>
                 </div>
-                <h4 class="fw-bold fs-5 mb-2"><a href="detail-paket.html?type=corporate-jeep" class="text-dark text-decoration-none">Corporate Fun + Jeep Offroad Tour</a></h4>
+                <h4 class="fw-bold fs-5 mb-2"><a href="detail-paket.html?type=corporate-jeep" class="text-dark text-decoration-none" aria-label="Lihat detail paket Corporate Fun + Jeep Offroad Tour">Corporate Fun + Jeep Offroad Tour</a></h4>
                 <p class="small text-muted mb-3 flex-grow-1">Perpaduan game outbound kebersamaan dengan petualangan Jeep Offroad 4x4 menjelajah trek perbukitan Batu/Bromo.</p>
-                <a href="detail-paket.html?type=corporate-jeep" class="btn btn-outline-navy w-100 rounded-pill fw-bold" style="font-size: 0.88rem;">Detail Paket <i class="bi bi-arrow-right ms-1"></i></a>
+                <a href="detail-paket.html?type=corporate-jeep" class="btn btn-outline-navy w-100 rounded-pill fw-bold" style="font-size: 0.88rem;" aria-label="Lihat detail paket Corporate Fun + Jeep Offroad Tour">Detail Paket <i class="bi bi-arrow-right ms-1"></i></a>
               </div>
             </div>
           </div>
@@ -1419,7 +1434,7 @@
         <div class="row g-2 g-md-3" data-aos="fade-up" data-aos-delay="100">
           <div class="col-6 col-lg-3">
             <div class="gallery-preview-item shadow-sm">
-              <img src="assets/img/outbound-pantai-nginap-bonfire.webp" alt="Dokumentasi Outbound Fun Games Malang" loading="lazy">
+              <img src="assets/img/thumbs/outbound-pantai-nginap-bonfire.webp" width="640" height="357" alt="Dokumentasi Outbound Fun Games Malang" loading="lazy" decoding="async">
               <div class="gallery-preview-overlay">
                 <span class="text-white small fw-bold"><i class="bi bi-camera me-1"></i> Fun Team Building</span>
               </div>
@@ -1427,7 +1442,7 @@
           </div>
           <div class="col-6 col-lg-3">
             <div class="gallery-preview-item shadow-sm">
-              <img src="assets/img/outbound-family-gathering-malang.webp" alt="Dokumentasi LDKS Pelajar Batu Malang" loading="lazy">
+              <img src="assets/img/thumbs/outbound-family-gathering-malang.webp" width="640" height="357" alt="Dokumentasi LDKS Pelajar Batu Malang" loading="lazy" decoding="async">
               <div class="gallery-preview-overlay">
                 <span class="text-white small fw-bold"><i class="bi bi-camera me-1"></i>Family Gathering</span>
               </div>
@@ -1435,7 +1450,7 @@
           </div>
           <div class="col-6 col-lg-3">
             <div class="gallery-preview-item shadow-sm">
-              <img src="assets/img/ide-game-outbound-lapangan-yang-seru-dan-mengedukasi.webp" alt="Dokumentasi Rafting Arung Jeram Kasembon Batu" loading="lazy">
+              <img src="assets/img/thumbs/ide-game-outbound-lapangan-yang-seru-dan-mengedukasi.webp" width="640" height="357" alt="Dokumentasi Rafting Arung Jeram Kasembon Batu" loading="lazy" decoding="async">
               <div class="gallery-preview-overlay">
                 <span class="text-white small fw-bold"><i class="bi bi-camera me-1"></i> Edukasi & Game Lapangan</span>
               </div>
@@ -1443,7 +1458,7 @@
           </div>
           <div class="col-6 col-lg-3">
             <div class="gallery-preview-item shadow-sm">
-              <img src="assets/img/outbound-anak-sekolah-malang.webp" alt="Dokumentasi Camp Ground Makrab Mahasiswa Batu Malang" loading="lazy">
+              <img src="assets/img/thumbs/outbound-anak-sekolah-malang.webp" width="640" height="357" alt="Dokumentasi Camp Ground Makrab Mahasiswa Batu Malang" loading="lazy" decoding="async">
               <div class="gallery-preview-overlay">
                 <span class="text-white small fw-bold"><i class="bi bi-camera me-1"></i> Anak Sekolah & LDKS</span>
               </div>
@@ -1473,18 +1488,18 @@
           <div class="col-xl-4 col-md-6" data-aos="fade-up" data-aos-delay="50">
             <article class="modern-card p-3 h-100 d-flex flex-column">
               <div class="overflow-hidden rounded-4 mb-3 position-relative">
-                <a href="outbound-pantai-sunrise.html">
-                  <img src="assets/img/Tim-kantor-mengikuti-outbound-sunrise-di-tepi-pantai.webp" alt="Tim kantor mengikuti outbound sunrise di tepi pantai Malang" class="img-fluid w-100" style="object-fit: cover; height: 180px;" loading="lazy">
+                <a href="outbound-pantai-sunrise.html" aria-label="Baca selengkapnya: Outbound Sunrise di Pantai">
+                  <img src="assets/img/thumbs/tim-kantor-mengikuti-outbound-sunrise-di-tepi-pantai.webp" width="640" height="360" alt="Tim kantor mengikuti outbound sunrise di tepi pantai Malang" class="img-fluid w-100" style="object-fit: cover; height: 180px;" loading="lazy" decoding="async">
                 </a>
                 <span class="badge position-absolute top-0 start-0 m-3" style="background-color: var(--accent-color);">Konsep Outbound</span>
               </div>
               <h5 class="fw-bold mb-2 fs-6">
-                <a href="outbound-pantai-sunrise.html" class="text-decoration-none text-dark">Outbound Sunrise di Pantai: Konsep Beda yang Bikin Tim Kantor Nggak Ngantuk Duluan</a>
+                <a href="outbound-pantai-sunrise.html" class="text-decoration-none text-dark" aria-label="Baca selengkapnya: Outbound Sunrise di Pantai">Outbound Sunrise di Pantai: Konsep Beda yang Bikin Tim Kantor Nggak Ngantuk Duluan</a>
               </h5>
               <p class="text-muted small flex-grow-1">Pelajari alasan mengapa kegiatan pagi di pantai sangat efektif untuk menyegarkan pikiran dan menjaga stamina tim...</p>
               <div class="d-flex align-items-center justify-content-between mt-3 pt-3 border-top small text-muted">
                 <span><i class="bi bi-calendar3 me-1"></i> 2026</span>
-                <a href="outbound-pantai-sunrise.html" class="fw-bold text-decoration-none" style="color: var(--primary-color);">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
+                <a href="outbound-pantai-sunrise.html" class="fw-bold text-decoration-none" style="color: var(--primary-color);" aria-label="Baca selengkapnya: Outbound Sunrise di Pantai">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
               </div>
             </article>
           </div>
@@ -1493,18 +1508,18 @@
           <div class="col-xl-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
             <article class="modern-card p-3 h-100 d-flex flex-column">
               <div class="overflow-hidden rounded-4 mb-3 position-relative">
-                <a href="gathering-pantai-pagi-jadwal-ideal.html">
-                  <img src="assets/img/foto-bersama-gathering-pantai-pagi-tim.webp" alt="Foto bersama gathering pantai pagi tim outbound Malang" class="img-fluid w-100" style="object-fit: cover; height: 180px;" loading="lazy">
+                <a href="gathering-pantai-pagi-jadwal-ideal.html" aria-label="Baca selengkapnya: Gathering Pantai Pagi Jadwal Ideal">
+                  <img src="assets/img/thumbs/foto-bersama-gathering-pantai-pagi-tim.webp" width="640" height="360" alt="Foto bersama gathering pantai pagi tim outbound Malang" class="img-fluid w-100" style="object-fit: cover; height: 180px;" loading="lazy" decoding="async">
                 </a>
                 <span class="badge text-white position-absolute top-0 start-0 m-3" style="background-color: var(--primary-color);">Panduan Jadwal</span>
               </div>
               <h5 class="fw-bold mb-2 fs-6">
-                <a href="gathering-pantai-pagi-jadwal-ideal.html" class="text-decoration-none text-dark">Gathering Pantai Pagi: Jadwal Ideal biar Karyawan Nggak Kesiangan dan Tetap Segar</a>
+                <a href="gathering-pantai-pagi-jadwal-ideal.html" class="text-decoration-none text-dark" aria-label="Baca selengkapnya: Gathering Pantai Pagi Jadwal Ideal">Gathering Pantai Pagi: Jadwal Ideal biar Karyawan Nggak Kesiangan dan Tetap Segar</a>
               </h5>
               <p class="text-muted small flex-grow-1">Panduan menghitung waktu mundur dan estimasi perjalanan agar acara pagi berjalan tepat waktu tanpa ada yang terlewat...</p>
               <div class="d-flex align-items-center justify-content-between mt-3 pt-3 border-top small text-muted">
                 <span><i class="bi bi-calendar3 me-1"></i> 2026</span>
-                <a href="gathering-pantai-pagi-jadwal-ideal.html" class="fw-bold text-decoration-none" style="color: var(--primary-color);">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
+                <a href="gathering-pantai-pagi-jadwal-ideal.html" class="fw-bold text-decoration-none" style="color: var(--primary-color);" aria-label="Baca selengkapnya: Gathering Pantai Pagi Jadwal Ideal">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
               </div>
             </article>
           </div>
@@ -1513,18 +1528,18 @@
           <div class="col-xl-4 col-md-6" data-aos="fade-up" data-aos-delay="150">
             <article class="modern-card p-3 h-100 d-flex flex-column">
               <div class="overflow-hidden rounded-4 mb-3 position-relative">
-                <a href="cerita-tim-kantor-outbound-sunrise-pertama-kali.html">
-                  <img src="assets/img/Ekspresi-tim-kantor-saat-pertama-kali-mengikuti-outbound-sunrise-di-pantai (1).webp" alt="Ekspresi tim kantor saat pertama kali mengikuti outbound sunrise di pantai Malang" class="img-fluid w-100" style="object-fit: cover; height: 180px;" loading="lazy">
+                <a href="cerita-tim-kantor-outbound-sunrise-pertama-kali.html" aria-label="Baca selengkapnya: Cerita Tim Kantor Outbound Sunrise">
+                  <img src="assets/img/thumbs/ekspresi-tim-kantor-saat-pertama-kali-mengikuti-outbound-sunrise-di-pantai-1.webp" width="640" height="360" alt="Ekspresi tim kantor saat pertama kali mengikuti outbound sunrise di pantai Malang" class="img-fluid w-100" style="object-fit: cover; height: 180px;" loading="lazy" decoding="async">
                 </a>
                 <span class="badge text-white position-absolute top-0 start-0 m-3" style="background-color: var(--accent-color);">Pengalaman Tim</span>
               </div>
               <h5 class="fw-bold mb-2 fs-6">
-                <a href="cerita-tim-kantor-outbound-sunrise-pertama-kali.html" class="text-decoration-none text-dark">Bangun Sebelum Matahari: Cerita Tim Kantor yang Coba Outbound Sunrise Pertama Kali</a>
+                <a href="cerita-tim-kantor-outbound-sunrise-pertama-kali.html" class="text-decoration-none text-dark" aria-label="Baca selengkapnya: Cerita Tim Kantor Outbound Sunrise">Bangun Sebelum Matahari: Cerita Tim Kantor yang Coba Outbound Sunrise Pertama Kali</a>
               </h5>
               <p class="text-muted small flex-grow-1">Simak pengalaman seru karyawan yang awalnya ragu bangun pagi, namun terpesona dengan keindahan sunrise...</p>
               <div class="d-flex align-items-center justify-content-between mt-3 pt-3 border-top small text-muted">
                 <span><i class="bi bi-calendar3 me-1"></i> 2026</span>
-                <a href="cerita-tim-kantor-outbound-sunrise-pertama-kali.html" class="fw-bold text-decoration-none" style="color: var(--primary-color);">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
+                <a href="cerita-tim-kantor-outbound-sunrise-pertama-kali.html" class="fw-bold text-decoration-none" style="color: var(--primary-color);" aria-label="Baca selengkapnya: Cerita Tim Kantor Outbound Sunrise">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
               </div>
             </article>
           </div>
@@ -1552,7 +1567,7 @@
                 <div class="d-flex align-items-center gap-3">
                   <div class="text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 40px; height: 40px; background-color: var(--primary-color); font-size: 0.9rem;">AH</div>
                   <div>
-                    <h6 class="m-0 fw-bold fs-6">Ahmad Hidayat</h6>
+                    <h3 class="m-0 fw-bold fs-6" style="font-size: 1rem;">Ahmad Hidayat</h3>
                     <span class="text-muted small" style="font-size: 0.78rem;">HRD BUMN Surabaya</span>
                   </div>
                 </div>
@@ -1568,7 +1583,7 @@
                 <div class="d-flex align-items-center gap-3">
                   <div class="text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 40px; height: 40px; background-color: var(--accent-color); font-size: 0.9rem;">NP</div>
                   <div>
-                    <h6 class="m-0 fw-bold fs-6">Nadia Putri</h6>
+                    <h3 class="m-0 fw-bold fs-6" style="font-size: 1rem;">Nadia Putri</h3>
                     <span class="text-muted small" style="font-size: 0.78rem;">Ketua OSIS SMA Malang</span>
                   </div>
                 </div>
@@ -1584,7 +1599,7 @@
                 <div class="d-flex align-items-center gap-3">
                   <div class="text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 40px; height: 40px; background-color: var(--primary-hover); font-size: 0.9rem;">FK</div>
                   <div>
-                    <h6 class="m-0 fw-bold fs-6">Fajar Kurniawan</h6>
+                    <h3 class="m-0 fw-bold fs-6" style="font-size: 1rem;">Fajar Kurniawan</h3>
                     <span class="text-muted small" style="font-size: 0.78rem;">Koordinator BEM Kampus</span>
                   </div>
                 </div>
@@ -1612,44 +1627,44 @@
           <div class="col-lg-10">
             <div class="accordion" id="faqAccordion">
               <div class="accordion-item shadow-sm">
-                <h2 class="accordion-header" id="faqHeadingOne">
+                <h3 class="accordion-header" id="faqHeadingOne">
                   <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseOne" aria-expanded="true" aria-controls="faqCollapseOne">
                     <i class="bi bi-question-circle-fill me-2" style="color: var(--primary-color);"></i> Berapa minimal jumlah peserta untuk paket outbound?
                   </button>
-                </h2>
+                </h3>
                 <div id="faqCollapseOne" class="accordion-collapse collapse show" aria-labelledby="faqHeadingOne" data-bs-parent="#faqAccordion">
                   <div class="accordion-body text-muted small">Secara umum paket kami fleksibel tanpa batasan minimum yang kaku. Namun, untuk harga terbaik kas organisasi/perusahaan, kami menyarankan minimal 20 - 30 peserta.</div>
                 </div>
               </div>
 
               <div class="accordion-item shadow-sm">
-                <h2 class="accordion-header" id="faqHeadingTwo">
+                <h3 class="accordion-header" id="faqHeadingTwo">
                   <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseTwo" aria-expanded="false" aria-controls="faqCollapseTwo">
                     <i class="bi bi-question-circle-fill me-2" style="color: var(--primary-color);"></i> Apakah lokasi dan materi kegiatan bisa disesuaikan?
                   </button>
-                </h2>
+                </h3>
                 <div id="faqCollapseTwo" class="accordion-collapse collapse" aria-labelledby="faqHeadingTwo" data-bs-parent="#faqAccordion">
                   <div class="accordion-body text-muted small">Sangat bisa! Kami melayani <i>custom request</i> baik lokasi (Batu, Malang, resort, pantai), materi permainan, <i>rundown</i>, hingga pilihan konsumsi & akomodasi hotel.</div>
                 </div>
               </div>
 
               <div class="accordion-item shadow-sm">
-                <h2 class="accordion-header" id="faqHeadingThree">
+                <h3 class="accordion-header" id="faqHeadingThree">
                   <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseThree" aria-expanded="false" aria-controls="faqCollapseThree">
                     <i class="bi bi-question-circle-fill me-2" style="color: var(--primary-color);"></i> Bagaimana standar keselamatan selama kegiatan?
                   </button>
-                </h2>
+                </h3>
                 <div id="faqCollapseThree" class="accordion-collapse collapse" aria-labelledby="faqHeadingThree" data-bs-parent="#faqAccordion">
                   <div class="accordion-body text-muted small">Keselamatan adalah prioritas utama. Seluruh peralatan terstandarisasi, dipandu fasilitator profesional BNSP, serta dilengkapi P3K dan analisis risiko area.</div>
                 </div>
               </div>
 
               <div class="accordion-item shadow-sm">
-                <h2 class="accordion-header" id="faqHeadingFour">
+                <h3 class="accordion-header" id="faqHeadingFour">
                   <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseFour" aria-expanded="false" aria-controls="faqCollapseFour">
                     <i class="bi bi-question-circle-fill me-2" style="color: var(--primary-color);"></i> Bagaimana cara pemesanan dan pengajuan legalitas proposal?
                   </button>
-                </h2>
+                </h3>
                 <div id="faqCollapseFour" class="accordion-collapse collapse" aria-labelledby="faqHeadingFour" data-bs-parent="#faqAccordion">
                   <div class="accordion-body text-muted small">Anda bisa langsung menghubungi admin via WhatsApp untuk dibuatkan Proposal Resmi, SPH, dan Nota Dinas instansi secara gratis.</div>
                 </div>
@@ -1671,7 +1686,7 @@
               <p class="fs-6 opacity-90 mb-4" style="font-size: 0.92rem;">Dapatkan penawaran paket hemat khusus Corporate Capacity Building, Executive Gathering, LDKS, hingga Outbound Rafting & Jeep Tour.</p>
               <div class="d-flex flex-wrap justify-content-center gap-2 gap-sm-3">
                 <a href="paket.html" class="btn btn-custom-accent text-decoration-none"><i class="bi bi-grid-fill me-1"></i> Lihat & Pesan Paket</a>
-                <a href="https://wa.me/6282211221909?text=Halo%20Admin%20Jasa%20Outbound%20Malang,%20saya%20ingin%20memesan%20paket%20outbound" target="_blank" class="btn btn-outline-light rounded-pill px-3 px-sm-4 py-2 fw-bold d-inline-flex align-items-center" style="font-size: 0.9rem;">
+                <a href="https://wa.me/6282211221909?text=Halo%20Admin%20Jasa%20Outbound%20Malang,%20saya%20ingin%20memesan%20paket%20outbound" target="_blank" class="btn btn-outline-light rounded-pill px-3 px-sm-4 py-2 fw-bold d-inline-flex align-items-center" style="font-size: 0.9rem;" rel="noopener noreferrer">
                   <i class="bi bi-whatsapp me-2" style="color: #25D366;"></i> Hubungi Marketing
                 </a>
               </div>
@@ -1689,18 +1704,18 @@
       <div class="row gy-4 justify-content-between">
         <div class="col-lg-4 col-md-6">
           <a href="index.html" class="d-flex align-items-center text-decoration-none mb-3">
-            <img src="assets/img/jasaoutboundmalang.webp" alt="Logo Jasa Outbound Malang Footer" style="height: 38px;" class="me-2" onerror="this.style.display='none'">
+            <img src="assets/img/jasaoutboundmalang-logo.webp" alt="Logo Jasa Outbound Malang Footer" width="38" height="38" style="height: 38px; width: 38px; object-fit: contain;" class="me-2" loading="lazy" decoding="async" onerror="this.style.display='none'">
             <span class="brand-logo-text text-white">Jasa Outbound<span style="color: var(--accent-color);"> Malang</span></span>
           </a>
           <p class="small mb-3 text-white" style="line-height: 1.6;">Vendor spesialis outbound, Capacity Building corporate, LDKS, Makrab, Rafting, dan Camping ground terpercaya di Kota Batu & Malang. Siap melayani kegiatan sekolah, kampus, dan instansi.</p>
           <div class="small text-white">
             <p class="mb-2"><i class="bi bi-geo-alt-fill me-2" style="color: #FF8080;"></i>Temas, Kec. Batu, Kota Batu, Jawa Timur 65315</p>
-            <p class="mb-2"><i class="bi bi-whatsapp me-2" style="color: #FF8080;"></i> WhatsApp: <a href="https://wa.me/6282211221909" target="_blank" class="text-white text-decoration-none fw-semibold">+62 822-1122-1909</a></p>
+            <p class="mb-2"><i class="bi bi-whatsapp me-2" style="color: #FF8080;"></i> WhatsApp: <a href="https://wa.me/6282211221909" target="_blank" class="text-white text-decoration-none fw-semibold" rel="noopener noreferrer">+62 822-1122-1909</a></p>
           </div>
         </div>
 
         <div class="col-lg-2 col-md-3 footer-links">
-          <h4 class="text-white">Tautan Cepat</h4>
+          <h3 class="text-white" style="font-size: 1.1rem; font-weight: 700;">Tautan Cepat</h3>
           <ul class="list-unstyled d-flex flex-column gap-2 small">
             <li><a href="index.html" class="text-white"><i class="bi bi-chevron-right me-1" style="color: var(--accent-color);"></i> Beranda</a></li>
             <li><a href="about.html" class="text-white"><i class="bi bi-chevron-right me-1" style="color: var(--accent-color);"></i> Tentang Kami</a></li>
@@ -1712,13 +1727,13 @@
         </div>
 
         <div class="col-lg-3 col-md-3 footer-links">
-          <h4 class="text-white">Layanan Populer</h4>
+          <h3 class="text-white" style="font-size: 1.1rem; font-weight: 700;">Layanan Populer</h3>
           <ul class="list-unstyled d-flex flex-column gap-2 small">
-            <li><a href="detail-paket.html?type=pantai" class="text-white"><i class="bi bi-chevron-right me-1" style="color: var(--accent-color);"></i> Outbound Pantai Malang</a></li>
-            <li><a href="detail-paket.html?type=ldks" class="text-white"><i class="bi bi-chevron-right me-1" style="color: var(--accent-color);"></i> Outbound Pelajar & LDKS</a></li>
-            <li><a href="detail-paket.html?type=makrab" class="text-white"><i class="bi bi-chevron-right me-1" style="color: var(--accent-color);"></i> Camp & Makrab Mahasiswa</a></li>
+            <li><a href="detail-paket.html?type=pantai" class="text-white" aria-label="Lihat detail paket Outbound Pantai Malang"><i class="bi bi-chevron-right me-1" style="color: var(--accent-color);"></i> Outbound Pantai Malang</a></li>
+            <li><a href="detail-paket.html?type=ldks" class="text-white" aria-label="Lihat detail paket LDKS / LDKM Pelajar"><i class="bi bi-chevron-right me-1" style="color: var(--accent-color);"></i> Outbound Pelajar & LDKS</a></li>
+            <li><a href="detail-paket.html?type=makrab" class="text-white" aria-label="Lihat detail paket Camp & Makrab Kampus"><i class="bi bi-chevron-right me-1" style="color: var(--accent-color);"></i> Camp & Makrab Mahasiswa</a></li>
             <li><a href="detail-paket.html?type=rafting" class="text-white"><i class="bi bi-chevron-right me-1" style="color: var(--accent-color);"></i> Rafting Batu / Kasembon</a></li>
-            <li><a href="detail-paket.html?type=corporate-capacity" class="text-white"><i class="bi bi-chevron-right me-1" style="color: var(--accent-color);"></i> Corporate Team Building</a></li>
+            <li><a href="detail-paket.html?type=corporate-capacity" class="text-white" aria-label="Lihat detail paket Corporate Capacity Building"><i class="bi bi-chevron-right me-1" style="color: var(--accent-color);"></i> Corporate Team Building</a></li>
           </ul>
         </div>
       </div>
@@ -1730,24 +1745,22 @@
   </footer>
 
   <!-- Floating WhatsApp Button -->
-  <a href="https://wa.me/6282211221909?text=Halo%20Admin%20Jasa%20Outbound%20Malang,%20saya%20ingin%20konsultasi%20paket%20outbound" target="_blank" class="floating-whatsapp" aria-label="Chat WhatsApp Jasa Outbound Malang">
+  <a href="https://wa.me/6282211221909?text=Halo%20Admin%20Jasa%20Outbound%20Malang,%20saya%20ingin%20konsultasi%20paket%20outbound" target="_blank" class="floating-whatsapp" aria-label="Chat WhatsApp Jasa Outbound Malang" rel="noopener noreferrer">
     <i class="bi bi-whatsapp"></i>
   </a>
 
   <!-- Scroll Top Button -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center text-decoration-none text-white rounded-circle shadow" style="background-color: var(--primary-color);">
+  <a href="#" id="scroll-top" aria-label="Kembali ke atas" class="scroll-top d-flex align-items-center justify-content-center text-decoration-none text-white rounded-circle shadow" style="background-color: var(--primary-color);">
     <i class="bi bi-arrow-up-short fs-3"></i>
   </a>
 
   <!-- Vendor JS Files -->
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+  <script src="assets/vendor/aos/aos.js" defer></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js" defer></script>
 
   <!-- Main JS File -->
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js" defer></script>
 
   <script>
     document.addEventListener('DOMContentLoaded', function() {
