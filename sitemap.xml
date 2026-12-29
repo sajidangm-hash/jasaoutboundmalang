@@ -26,12 +26,6 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://jasaoutboundmalang.web.id/tutorial</loc>
-    <lastmod>2026-08-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://jasaoutboundmalang.web.id/gallery</loc>
     <lastmod>2026-08-04</lastmod>
     <changefreq>monthly</changefreq>
@@ -92,14 +86,6 @@
   <url>
     <loc>https://jasaoutboundmalang.web.id/outbound-akhir-tahun-malang-year-end-gathering-perusahaan</loc>
     <lastmod>2026-10-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-
-  <!-- ARTIKEL DITERBITKAN SEBELUMNYA (17 OKTOBER 2026) -->
-  <url>
-    <loc>https://jasaoutboundmalang.web.id/rekomendasi-outbound-malang-perusahaan-sekolah</loc>
-    <lastmod>2026-10-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -946,5 +932,37 @@
     <lastmod>2026-08-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+
+  <!-- ARTIKEL TAMBAHAN TERINDEKS (29 DESEMBER 2026) -->
+  <url>
+    <loc>https://jasaoutboundmalang.web.id/keselamatan-outbound-malang-standar-yang-perlu-diperhatikan</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://jasaoutboundmalang.web.id/pengambilan-keputusan-bisnis-luar-kantor</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://jasaoutboundmalang.web.id/perlengkapan-wajib-rapat-pantai</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://jasaoutboundmalang.web.id/strategi-rapat-pantai-eksekutif-direksi</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://jasaoutboundmalang.web.id/tips-fokus-meeting-outdoor-pantai</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
 </urlset>

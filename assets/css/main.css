@@ -392,6 +392,7 @@ h1, h2, h3, h4, h5, h6 {
   border-top: 5px solid var(--accent-color);
 }
 
+.footer h3,
 .footer h4 {
   color: #FFFFFF !important;
   font-weight: 700;
@@ -400,6 +401,7 @@ h1, h2, h3, h4, h5, h6 {
   padding-bottom: 8px;
 }
 
+.footer h3::after,
 .footer h4::after {
   content: '';
   position: absolute;
